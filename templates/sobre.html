@@ -1,0 +1,64 @@
+{% extends "base.html" %}
+
+{% block title %}Café - Sobre{% endblock %}
+
+{% block content %}
+<section class="pagina">
+    <div class="container">
+
+        <div class="sobre-topo">
+            <div class="sobre-topo-texto">
+                <span class="destaque">NOSSA HISTÓRIA</span>
+                <h1>Um mundo dentro de uma xícara</h1>
+                <p>Do grão ao copo, o café carrega séculos de cultura, técnica e encontros.</p>
+            </div>
+            <img src="{{ url_for('static', filename='img/cafe-topo.png') }}" alt="Café com latte art visto de cima" class="sobre-topo-img">
+        </div>
+
+        <div class="row g-4">
+            <div class="col-12 col-md-4">
+                <article class="card-cafe">
+                    <div class="card-icone">📜</div>
+                    <h2>História do Café</h2>
+                    <p>A história do café começou na Etiópia, na África, onde a planta
+    era encontrada naturalmente. Com o passar dos séculos, seu cultivo
+    se espalhou pela Arábia, Europa e posteriormente pelas Américas.
+    Durante esse percurso, o café conquistou diferentes culturas,
+    tornando-se símbolo de hospitalidade, tradição e convivência.
+    Hoje, é uma das bebidas mais consumidas do mundo, presente
+    na rotina de milhões de pessoas.</p>
+                </article>
+            </div>
+
+            <div class="col-12 col-md-4">
+                <article class="card-cafe">
+                    <div class="card-icone">☕</div>
+                    <h2>Tipos de Café</h2>
+                    <p>O universo do café oferece uma grande variedade de sabores,
+    aromas e formas de preparo. Entre os mais conhecidos estão
+    o espresso, caracterizado por seu sabor intenso; o cappuccino,
+    que combina café, leite vaporizado e espuma; o latte, mais
+    suave e cremoso; e o mocha, que mistura café com chocolate.
+    Cada método de preparo proporciona uma experiência diferente,
+    permitindo descobrir novas combinações e sensações.</p>
+                </article>
+            </div>
+
+            <div class="col-12 col-md-4">
+                <article class="card-cafe">
+                    <div class="card-icone">🌎</div>
+                    <h2>O Café no Brasil</h2>
+                    <p>O café chegou ao Brasil no século XVIII e rapidamente se tornou
+    um dos principais produtos da economia nacional. Atualmente,
+    o país é um dos maiores produtores e exportadores de café do mundo.
+    Estados como Minas Gerais, Espírito Santo, São Paulo e Bahia
+    possuem importantes regiões produtoras. A diversidade de clima,
+    solo e altitude contribui para a criação de grãos com características
+    próprias, diferentes aromas e sabores marcantes.</p>
+                </article>
+            </div>
+        </div>
+
+    </div>
+</section>
+{% endblock %}

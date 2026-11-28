@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+
+{% block title %}Café - Contato{% endblock %}
+
+{% block content %}
+<section class="pagina">
+    <div class="container">
+        <div class="row align-items-center g-0 g-lg-5">
+
+            <div class="col-12 col-lg-6">
+                <div class="form-contato">
+                    <span class="destaque">FALE CONOSCO</span>
+                    <h1>Entre em contato</h1>
+
+                    <form method="post" action="{{ url_for('contato') }}" class="d-flex flex-column gap-3">
+                        <div>
+                            <label for="nome" class="form-label">Seu nome</label>
+                            <input type="text" id="nome" name="nome" class="form-control" placeholder="Digite seu nome" autocomplete="name" required>
+                        </div>
+                        <div>
+                            <label for="email" class="form-label">Seu e-mail</label>
+                            <input type="email" id="email" name="email" class="form-control" placeholder="exemplo@email.com" autocomplete="email" required>
+                        </div>
+                        <div>
+                            <label for="mensagem" class="form-label">Sua mensagem</label>
+                            <textarea id="mensagem" name="mensagem" class="form-control" rows="4" placeholder="Escreva sua mensagem aqui..." required></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-cafe w-100">Enviar mensagem</button>
+                    </form>
+                </div>
+            </div>
+
+            <div class="col-lg-6 d-none d-lg-block text-center">
+                <div class="contato-imagem">
+                    <img src="{{ url_for('static', filename='img/cafe-topo.png') }}" alt="Café com latte art">
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+{% endblock %}

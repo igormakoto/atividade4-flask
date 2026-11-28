@@ -1,0 +1,758 @@
+/* =========================================
+   COFFEE SHOP — ESTILO GERAL
+========================================= */
+
+:root {
+    --cafe-escuro: #201610;
+    --cafe-marrom: #493020;
+    --cafe-caramelo: #c98551;
+    --cafe-bege: #e6b88f;
+    --fundo-claro: #f8f7f4;
+    --texto: #302820;
+    --texto-suave: #81776e;
+    --borda: #e8e0d8;
+
+    /* Altura da barra de navegação fixa (usada para dar respiro ao conteúdo) */
+    --nav-h: 66px;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: var(--nav-h);
+    -webkit-text-size-adjust: 100%;
+}
+
+/* Corpo em coluna: o rodapé sempre fica no fim da tela,
+   mesmo em páginas curtas. */
+body {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    min-height: 100svh;
+    margin: 0;
+    font-family: "Poppins", sans-serif;
+    background: var(--fundo-claro);
+    color: var(--texto);
+    overflow-x: hidden;
+}
+
+a {
+    text-decoration: none;
+}
+
+img {
+    display: block;
+    max-width: 100%;
+    height: auto;
+}
+
+h1,
+h2,
+h3,
+.navbar-brand {
+    font-family: "Playfair Display", serif;
+}
+
+/* Foco visível para quem navega pelo teclado */
+:focus-visible {
+    outline: 3px solid var(--cafe-caramelo);
+    outline-offset: 3px;
+}
+
+/* =========================================
+   BARRA DE NAVEGAÇÃO
+========================================= */
+
+.navbar-cafe {
+    z-index: 1030;
+    padding: 10px 0;
+    background: none;
+}
+
+/* O desfoque fica num pseudo-elemento: se ficasse na própria navbar,
+   o menu lateral (position: fixed) ficaria preso à altura da barra. */
+.navbar-cafe::before {
+    position: absolute;
+    z-index: -1;
+    inset: 0;
+    border-bottom: 1px solid rgb(50 35 25 / 8%);
+    background: rgb(248 247 244 / 92%);
+    content: "";
+    -webkit-backdrop-filter: blur(12px);
+    backdrop-filter: blur(12px);
+}
+
+.navbar-brand {
+    margin: 0;
+    padding: 0;
+    color: var(--cafe-escuro) !important;
+    font-size: 23px;
+    font-weight: 700;
+    line-height: 1;
+}
+
+.navbar-cafe .nav-link {
+    position: relative;
+    color: #5c5148;
+    font-size: 14px;
+    transition: color 0.25s;
+}
+
+.navbar-cafe .nav-link:hover,
+.navbar-cafe .nav-link.active {
+    color: var(--cafe-caramelo);
+}
+
+/* ---------- Botão do menu (três linhas) ---------- */
+
+.toggler-cafe {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 46px;
+    height: 46px;
+    padding: 0;
+    border: 1px solid var(--borda);
+    border-radius: 14px;
+    background: #fff;
+    box-shadow: 0 2px 8px rgb(60 37 20 / 6%);
+    transition:
+        border-color 0.2s,
+        background 0.2s,
+        transform 0.15s;
+}
+
+.toggler-cafe:focus {
+    box-shadow: 0 2px 8px rgb(60 37 20 / 6%);
+}
+
+.toggler-cafe:focus-visible {
+    outline: 3px solid var(--cafe-caramelo);
+    outline-offset: 2px;
+}
+
+.toggler-cafe:active {
+    transform: scale(0.94);
+}
+
+.toggler-cafe__linhas {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 5px;
+    width: 22px;
+}
+
+.toggler-cafe__linhas span {
+    display: block;
+    height: 2px;
+    border-radius: 2px;
+    background: var(--cafe-escuro);
+    transition:
+        width 0.25s ease,
+        background 0.25s;
+}
+
+.toggler-cafe__linhas span:nth-child(1) {
+    width: 22px;
+}
+
+.toggler-cafe__linhas span:nth-child(2) {
+    width: 15px;
+}
+
+.toggler-cafe__linhas span:nth-child(3) {
+    width: 19px;
+}
+
+@media (hover: hover) {
+    .toggler-cafe:hover {
+        border-color: var(--cafe-caramelo);
+    }
+
+    .toggler-cafe:hover .toggler-cafe__linhas span {
+        width: 22px;
+        background: var(--cafe-caramelo);
+    }
+}
+
+/* ---------- Computador e tablet (menu na própria barra) ---------- */
+
+@media (min-width: 768px) {
+    .navbar-cafe .nav-link {
+        margin-left: 22px;
+        padding: 6px 0;
+    }
+
+    .navbar-cafe .nav-link::after {
+        position: absolute;
+        right: 0;
+        bottom: 0;
+        left: 0;
+        height: 2px;
+        border-radius: 2px;
+        background: var(--cafe-caramelo);
+        content: "";
+        transform: scaleX(0);
+        transform-origin: left;
+        transition: transform 0.25s ease;
+    }
+
+    .navbar-cafe .nav-link:hover::after,
+    .navbar-cafe .nav-link.active::after {
+        transform: scaleX(1);
+    }
+}
+
+/* ---------- Celular (menu lateral) ---------- */
+
+@media (max-width: 767.98px) {
+    .offcanvas-cafe {
+        --bs-offcanvas-width: min(320px, 86vw);
+        background: var(--cafe-escuro);
+        color: var(--cafe-bege);
+    }
+
+    .offcanvas-cafe .offcanvas-header {
+        padding: 14px 20px;
+        border-bottom: 1px solid rgb(230 184 143 / 16%);
+    }
+
+    .offcanvas-cafe .offcanvas-title {
+        color: #fff;
+        font-family: "Playfair Display", serif;
+        font-size: 1.35rem;
+        font-weight: 700;
+    }
+
+    .offcanvas-cafe .offcanvas-body {
+        padding: 12px 20px 24px;
+    }
+
+    .offcanvas-cafe .nav-item {
+        border-bottom: 1px solid rgb(255 255 255 / 8%);
+    }
+
+    .offcanvas-cafe .nav-link {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        min-height: 56px;
+        padding: 12px 0;
+        color: #f1e3d3;
+        font-family: "Playfair Display", serif;
+        font-size: 1.5rem;
+        font-weight: 700;
+    }
+
+    .offcanvas-cafe .nav-link::before {
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        background: transparent;
+        content: "";
+        transition: background 0.2s;
+    }
+
+    .offcanvas-cafe .nav-link:hover,
+    .offcanvas-cafe .nav-link:focus-visible,
+    .offcanvas-cafe .nav-link.active {
+        color: var(--cafe-caramelo);
+    }
+
+    .offcanvas-cafe .nav-link.active::before {
+        background: var(--cafe-caramelo);
+    }
+}
+
+/* =========================================
+   PÁGINA INICIAL
+========================================= */
+
+.inicio {
+    position: relative;
+    display: flex;
+    flex: 1 0 auto;
+    align-items: center;
+    padding: calc(var(--nav-h) + 3rem) 0 4rem;
+    overflow: hidden;
+    background: var(--fundo-claro);
+    color: var(--texto);
+    isolation: isolate;
+}
+
+.inicio__grid {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 3rem;
+    align-items: center;
+}
+
+.inicio__texto {
+    min-width: 0;
+}
+
+.inicio__etiqueta {
+    display: block;
+    margin-bottom: 1rem;
+    color: var(--cafe-caramelo);
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: 2px;
+}
+
+.inicio__texto h1 {
+    margin: 0 0 1.25rem;
+    color: var(--cafe-escuro);
+    font-size: clamp(2.2rem, 5vw, 4rem);
+    font-weight: 700;
+    line-height: 1.1;
+    text-wrap: balance;
+}
+
+.inicio__texto p {
+    max-width: 44ch;
+    margin: 0 0 2rem;
+    color: #5f5750;
+    line-height: 1.8;
+}
+
+.inicio__botoes {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.85rem;
+}
+
+.inicio .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 48px;
+    padding: 0.7rem 1.7rem;
+    border: 1px solid var(--cafe-escuro);
+    border-radius: 12px;
+    background: var(--fundo-claro);
+    color: var(--cafe-escuro);
+    font-size: 0.95rem;
+    font-weight: 500;
+    transition:
+        background 0.2s,
+        color 0.2s,
+        border-color 0.2s;
+}
+
+.inicio .btn-cafe {
+    background: var(--cafe-escuro);
+    color: #fff;
+}
+
+.inicio .btn:hover {
+    border-color: var(--cafe-caramelo);
+    background: var(--cafe-caramelo);
+    color: #fff;
+}
+
+.inicio__imagem {
+    display: flex;
+    justify-content: center;
+    margin: 0;
+}
+
+.inicio__imagem img {
+    width: min(520px, 100%);
+    height: auto;
+    filter: drop-shadow(0 25px 30px rgb(60 37 20 / 22%));
+}
+
+/* ---------- Grãos de café caindo ----------
+   Ficam no fundo da seção (z-index negativo dentro de um
+   contexto isolado), mais claros, pequenos e levemente
+   desfocados, para dar profundidade sem competir com o
+   texto, os botões ou a imagem principal. */
+
+.inicio__graos {
+    position: absolute;
+    z-index: -1;
+    inset: 0;
+    opacity: 0.5;
+    pointer-events: none;
+    --queda: 120vh;
+}
+
+.inicio__graos span {
+    position: absolute;
+    top: 0;
+    left: var(--x);
+    width: 30px;
+    height: 42px;
+    border-radius: 50%;
+    background: radial-gradient(ellipse at 35% 30%, #b3764a, #6a3f26 75%);
+    filter: blur(var(--b, 0px));
+    opacity: 0;
+    animation: grao-cair var(--t) linear var(--d) infinite;
+    will-change: transform, opacity;
+}
+
+.inicio__graos span::after {
+    position: absolute;
+    top: 10%;
+    left: 50%;
+    width: 2px;
+    height: 80%;
+    border-radius: 2px;
+    background: #3b2012;
+    content: "";
+    transform: translateX(-50%) rotate(12deg);
+}
+
+.inicio__graos span:nth-child(1) { --x: 48%; --t: 14s;   --d: -1s;   --s: 0.9;  --b: 1px;   --r0: 10deg;  --r1: 370deg; }
+.inicio__graos span:nth-child(2) { --x: 56%; --t: 18s;   --d: -9s;   --s: 0.6;  --b: 2px;   --r0: 80deg;  --r1: -280deg; }
+.inicio__graos span:nth-child(3) { --x: 63%; --t: 15s;   --d: -5s;   --s: 1.1;  --b: 0.5px; --r0: -30deg; --r1: 330deg; }
+.inicio__graos span:nth-child(4) { --x: 70%; --t: 19s;   --d: -13s;  --s: 0.7;  --b: 2px;   --r0: 45deg;  --r1: -315deg; }
+.inicio__graos span:nth-child(5) { --x: 77%; --t: 13s;   --d: -4s;   --s: 1;    --b: 1px;   --r0: -60deg; --r1: 300deg; }
+.inicio__graos span:nth-child(6) { --x: 84%; --t: 17s;   --d: -11s;  --s: 0.65; --b: 2px;   --r0: 20deg;  --r1: -340deg; }
+.inicio__graos span:nth-child(7) { --x: 90%; --t: 14.5s; --d: -7s;   --s: 1.05; --b: 0.5px; --r0: 100deg; --r1: 460deg; }
+.inicio__graos span:nth-child(8) { --x: 95%; --t: 18.5s; --d: -2s;   --s: 0.75; --b: 1.5px; --r0: -10deg; --r1: -370deg; }
+
+@keyframes grao-cair {
+    0%   { opacity: 0; transform: translateY(-80px) rotate(var(--r0)) scale(var(--s)); }
+    10%  { opacity: 1; }
+    90%  { opacity: 1; }
+    100% { opacity: 0; transform: translateY(var(--queda)) rotate(var(--r1)) scale(var(--s)); }
+}
+
+/* ---------- Home: tablet pequeno ---------- */
+
+@media (max-width: 991.98px) {
+    .inicio__grid {
+        gap: 2rem;
+    }
+}
+
+/* ---------- Home: celular ---------- */
+
+@media (max-width: 767.98px) {
+    .inicio {
+        align-items: flex-start;
+        padding: calc(var(--nav-h) + 2rem) 0 3rem;
+    }
+
+    .inicio__grid {
+        grid-template-columns: 1fr;
+        gap: 2.25rem;
+    }
+
+    .inicio__texto p {
+        margin-bottom: 1.75rem;
+    }
+
+    .inicio__imagem img {
+        width: min(320px, 80%);
+    }
+
+    /* No celular o texto ocupa a largura toda: menos grãos,
+       mais discretos e espalhados pela tela. */
+    .inicio__graos {
+        opacity: 0.32;
+        --queda: 150vh;
+    }
+
+    .inicio__graos span {
+        left: calc((var(--x) - 45%) * 1.8);
+    }
+
+    .inicio__graos span:nth-child(n + 7) {
+        display: none;
+    }
+}
+
+@media (max-width: 479.98px) {
+    .inicio__botoes .btn {
+        flex: 1 1 auto;
+        padding-right: 1.1rem;
+        padding-left: 1.1rem;
+    }
+}
+
+/* =========================================
+   PÁGINAS SOBRE E CONTATO
+========================================= */
+
+.pagina {
+    display: flex;
+    flex: 1 0 auto;
+    align-items: center;
+    padding: calc(var(--nav-h) + 3rem) 0 4.5rem;
+    background: var(--fundo-claro);
+}
+
+.destaque {
+    display: block;
+    margin-bottom: 12px;
+    color: var(--cafe-caramelo);
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 2px;
+}
+
+.sobre-topo {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 40px;
+    margin-bottom: 55px;
+}
+
+.sobre-topo-texto {
+    flex: 1;
+    min-width: 0;
+}
+
+.sobre-topo h1,
+.form-contato h1 {
+    margin-bottom: 18px;
+    color: var(--cafe-escuro);
+    font-size: clamp(2rem, 4vw, 3rem);
+    font-weight: 700;
+    line-height: 1.2;
+    text-wrap: balance;
+}
+
+.sobre-topo p {
+    max-width: 480px;
+    color: var(--texto-suave);
+    font-size: 15px;
+    line-height: 1.9;
+}
+
+.sobre-topo-img {
+    width: 280px;
+    max-width: 40%;
+    border-radius: 50%;
+    filter: drop-shadow(0 15px 25px rgb(60 37 20 / 12%));
+}
+
+.card-cafe {
+    height: 100%;
+    padding: 30px 25px;
+    border: 1px solid var(--borda);
+    border-top: 3px solid var(--cafe-caramelo);
+    border-radius: 8px;
+    background: white;
+    transition:
+        transform 0.25s,
+        box-shadow 0.25s;
+}
+
+@media (hover: hover) {
+    .card-cafe:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 15px 30px rgb(60 37 20 / 8%);
+    }
+}
+
+.card-icone {
+    margin-bottom: 16px;
+    font-size: 32px;
+}
+
+.card-cafe h2 {
+    margin-bottom: 12px;
+    color: var(--cafe-escuro);
+    font-size: 23px;
+    font-weight: 700;
+}
+
+.card-cafe p {
+    margin: 0;
+    color: var(--texto-suave);
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+/* ---------- Sobre: celular ---------- */
+
+@media (max-width: 767.98px) {
+    .pagina {
+        padding: calc(var(--nav-h) + 2rem) 0 3rem;
+    }
+
+    .sobre-topo {
+        flex-direction: column-reverse;
+        gap: 25px;
+        margin-bottom: 40px;
+        text-align: center;
+    }
+
+    .sobre-topo-img {
+        width: 210px;
+        max-width: 60%;
+    }
+
+    .sobre-topo p {
+        margin-right: auto;
+        margin-left: auto;
+    }
+
+    .card-cafe {
+        padding: 26px 22px;
+    }
+}
+
+/* =========================================
+   FORMULÁRIO DE CONTATO
+========================================= */
+
+.form-contato {
+    width: 100%;
+    max-width: 520px;
+    margin: 0 auto;
+}
+
+.form-contato h1 {
+    margin-bottom: 28px;
+}
+
+.form-contato .form-label {
+    margin-bottom: 6px;
+    color: var(--texto);
+    font-size: 13px;
+    font-weight: 500;
+}
+
+.form-contato .form-control {
+    min-height: 48px;
+    padding: 12px 14px;
+    border: 1px solid #ded5cc;
+    border-radius: 6px;
+    background: white;
+    color: var(--texto);
+    font-family: "Poppins", sans-serif;
+    /* 16px evita o zoom automático do iPhone ao focar no campo */
+    font-size: 16px;
+}
+
+.form-contato .form-control::placeholder {
+    color: #aaa098;
+}
+
+.form-contato .form-control:focus {
+    border-color: var(--cafe-caramelo);
+    box-shadow: 0 0 0 3px rgb(201 133 81 / 15%);
+}
+
+.form-contato textarea {
+    resize: vertical;
+}
+
+.form-contato .btn-cafe {
+    min-height: 48px;
+    border: 1px solid var(--cafe-escuro);
+    border-radius: 6px;
+    background: var(--cafe-escuro);
+    color: white;
+    font-size: 14px;
+    font-weight: 500;
+    transition:
+        background 0.25s,
+        border-color 0.25s;
+}
+
+.form-contato .btn-cafe:hover {
+    border-color: var(--cafe-caramelo);
+    background: var(--cafe-caramelo);
+}
+
+.contato-imagem {
+    position: relative;
+    display: inline-block;
+}
+
+.contato-imagem::before {
+    position: absolute;
+    z-index: 0;
+    inset: -10%;
+    border-radius: 50%;
+    background: rgb(201 133 81 / 15%);
+    content: "";
+    filter: blur(30px);
+}
+
+.contato-imagem img {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    max-width: 420px;
+    filter: drop-shadow(0 20px 30px rgb(60 37 20 / 15%));
+}
+
+/* =========================================
+   MENSAGENS DO FLASK
+========================================= */
+
+.mensagens-flash {
+    position: fixed;
+    z-index: 2000;
+    top: calc(var(--nav-h) + 10px);
+    right: 0;
+    left: 0;
+    max-width: 600px;
+}
+
+/* =========================================
+   RODAPÉ
+========================================= */
+
+.rodape {
+    flex-shrink: 0;
+    padding: 22px 15px;
+    border-top: 1px solid var(--borda);
+    background: var(--fundo-claro);
+    color: var(--texto-suave);
+    font-size: 12px;
+}
+
+/* =========================================
+   TELAS MUITO PEQUENAS
+========================================= */
+
+@media (max-width: 359.98px) {
+    .navbar-brand {
+        font-size: 21px;
+    }
+
+    .inicio__texto h1 {
+        font-size: 2rem;
+    }
+
+    .inicio .btn {
+        font-size: 0.9rem;
+    }
+}
+
+/* =========================================
+   MOVIMENTO REDUZIDO
+   Quem prefere menos animação não vê os grãos caindo.
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+        transition-duration: 0.01ms !important;
+    }
+
+    .inicio__graos {
+        display: none;
+    }
+}

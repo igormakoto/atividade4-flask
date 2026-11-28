@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+
+{% block title %}Café{% endblock %}
+
+{% block content %}
+<section class="inicio">
+    <div class="inicio__graos" aria-hidden="true">
+        <span></span><span></span><span></span><span></span>
+        <span></span><span></span><span></span><span></span>
+    </div>
+
+    <div class="container inicio__grid">
+
+        <div class="inicio__texto">
+            <span class="inicio__etiqueta">CULTURA &amp; PAIXÃO</span>
+            <h1>Tudo começa com uma <em>xícara</em> de café</h1>
+            <p>
+                Mais do que uma bebida, uma pausa na rotina. Explore a arte da extração,
+                diferentes grãos e a rica cultura por trás de cada gole.
+            </p>
+            <div class="inicio__botoes">
+                <a href="{{ url_for('sobre') }}" class="btn btn-cafe">Conheça o café</a>
+                <a href="{{ url_for('contato') }}" class="btn btn-contorno">Fale conosco</a>
+            </div>
+        </div>
+
+        <figure class="inicio__imagem">
+            <img src="{{ url_for('static', filename='img/cafe-topo.png') }}" alt="Xícara de café com latte art vista de cima">
+        </figure>
+
+    </div>
+</section>
+{% endblock %}
