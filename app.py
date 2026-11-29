@@ -5,7 +5,14 @@ from flask import Flask, render_template, request, redirect, url_for
 
 load_dotenv()
 app = Flask(__name__)
-app.secret_key = os.getenv("SECRET_KEY", "troque-esta-chave")
+
+secret_key = os.getenv("SECRET_KEY")
+if not secret_key:
+    raise RuntimeError("SECRET_KEY não definida no .env")
+app.secret_key = secret_key
+
+CAFES = ["Expresso", "Cappuccino", "Latte", "Outro"]
+ACUCARES = ["Sem açúcar", "Pouco", "Bastante"]
 
 
 def get_connection():
@@ -34,24 +41,39 @@ def contato():
     return render_template("contato.html")
 
 
+def pagina_cadastro(erro=None):
+    return render_template(
+        "cadastro.html",
+        cafes=CAFES,
+        acucares=ACUCARES,
+        erro=erro,
+    )
+
+
 @app.route("/cadastro", methods=["GET", "POST"])
 def cadastro():
     if request.method == "POST":
-        nome = request.form["nome"]
-        email = request.form["email"]
-        mensagem = request.form.get("mensagem", "")
+        nome = request.form.get("nome", "").strip()
+        cafe = request.form.get("cafe", "")
+        acucar = request.form.get("acucar", "")
+        opiniao = request.form.get("opiniao", "").strip()[:255]
+
+        if not nome or cafe not in CAFES or acucar not in ACUCARES:
+            return pagina_cadastro("Preencha todos os campos obrigatórios.")
+
         conn = get_connection()
         try:
             with conn.cursor() as cur:
                 cur.execute(
-                    "INSERT INTO contatos (nome, email, mensagem) VALUES (%s, %s, %s)",
-                    (nome, email, mensagem),
+                    "INSERT INTO opinioes_cafe (nome, cafe_favorito, acucar, opiniao) "
+                    "VALUES (%s, %s, %s, %s)",
+                    (nome[:100], cafe, acucar, opiniao),
                 )
             conn.commit()
         finally:
             conn.close()
         return redirect(url_for("listar", ok=1))
-    return render_template("cadastro.html")
+    return pagina_cadastro()
 
 
 @app.route("/listar")
@@ -59,7 +81,10 @@ def listar():
     conn = get_connection()
     try:
         with conn.cursor() as cur:
-            cur.execute("SELECT id, nome, email, mensagem FROM contatos ORDER BY id")
+            cur.execute(
+                "SELECT id, nome, cafe_favorito, acucar, opiniao, criado_em "
+                "FROM opinioes_cafe ORDER BY id DESC"
+            )
             registros = cur.fetchall()
     finally:
         conn.close()

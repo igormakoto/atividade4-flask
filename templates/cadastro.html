@@ -1,10 +1,89 @@
 {% extends "base.html" %}
+{% block title %}Cadastro - Café{% endblock %}
 {% block content %}
-<h1>Cadastro</h1>
-<form method="POST">
-  <input type="text" name="nome" placeholder="Nome" required><br>
-  <input type="email" name="email" placeholder="E-mail" required><br>
-  <textarea name="mensagem" placeholder="Mensagem"></textarea><br>
-  <button type="submit">Enviar</button>
-</form>
+<main class="pagina">
+  <div class="container">
+    <div class="row align-items-center justify-content-center g-5">
+
+      <div class="col-12 col-md-8 col-lg-6">
+        <div class="form-contato">
+          <span class="destaque">SUA OPINIÃO</span>
+          <h1>Qual é o seu café?</h1>
+          <p class="form-contato__intro">
+            Conte qual é o seu favorito e como você gosta de tomar. 
+          </p>
+
+          {% if erro %}
+          <div class="aviso-erro" role="alert">{{ erro }}</div>
+          {% endif %}
+
+          <form method="POST" action="{{ url_for('cadastro') }}">
+
+            <div class="mb-3">
+              <label for="nome" class="form-label">Seu nome</label>
+              <input type="text" class="form-control" id="nome" name="nome"
+                     placeholder="Como podemos te chamar?" maxlength="100"
+                     autocomplete="given-name" required>
+            </div>
+
+            <fieldset class="mb-3">
+              <legend class="form-label">Seu café favorito</legend>
+              <div class="opcoes">
+                {% for c in cafes %}
+                <input type="radio" class="opcao-input" name="cafe" id="cafe-{{ loop.index }}"
+                       value="{{ c }}" {% if loop.first %}required{% endif %}>
+                <label class="opcao" for="cafe-{{ loop.index }}">{{ c }}</label>
+                {% endfor %}
+              </div>
+            </fieldset>
+
+            <fieldset class="mb-3">
+              <legend class="form-label">Açúcar</legend>
+              <div class="opcoes">
+                {% for a in acucares %}
+                <input type="radio" class="opcao-input" name="acucar" id="acucar-{{ loop.index }}"
+                       value="{{ a }}" {% if loop.first %}required{% endif %}>
+                <label class="opcao" for="acucar-{{ loop.index }}">{{ a }}</label>
+                {% endfor %}
+              </div>
+            </fieldset>
+
+            <div class="mb-4">
+              <label for="opiniao" class="form-label">O que você mais gosta nele? <span class="opcional">(opcional)</span></label>
+              <textarea class="form-control" id="opiniao" name="opiniao" rows="3"
+                        placeholder="O aroma, o sabor, o horário do dia em que você toma..." maxlength="255"></textarea>
+              <div class="contador"><span id="contagem">0</span>/255</div>
+            </div>
+
+            <button type="submit" class="btn btn-cafe w-100">Enviar minha opinião</button>
+
+            <p class="form-contato__link">
+              <a href="{{ url_for('listar') }}">Ver o que os outros responderam</a>
+            </p>
+          </form>
+        </div>
+      </div>
+
+      <div class="col-lg-5 d-none d-lg-block text-center">
+        <div class="contato-imagem">
+          <img src="{{ url_for('static', filename='img/cafe-lado.png') }}"
+               alt="Xícara de café" loading="lazy">
+        </div>
+      </div>
+
+    </div>
+  </div>
+</main>
+
+<script>
+  (function () {
+    var campo = document.getElementById("opiniao");
+    var contagem = document.getElementById("contagem");
+    if (campo && contagem) {
+      campo.addEventListener("input", function () {
+        contagem.textContent = campo.value.length;
+      });
+    }
+  })();
+</script>
 {% endblock %}

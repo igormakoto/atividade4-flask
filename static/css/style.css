@@ -708,3 +708,375 @@ h3,
         display: none;
     }
 }
+
+
+
+.sobre-intro {
+    max-width: 640px;
+    margin: 0 auto clamp(3rem, 7vw, 5rem);
+    text-align: center;
+}
+
+.sobre-intro h1 {
+    margin-bottom: 18px;
+    color: var(--cafe-escuro);
+    font-size: clamp(2rem, 4vw, 3rem);
+    font-weight: 700;
+    line-height: 1.2;
+    text-wrap: balance;
+}
+
+.sobre-intro p {
+    max-width: 54ch;
+    margin: 0 auto;
+    color: var(--texto-suave);
+    font-size: 15px;
+    line-height: 1.9;
+}
+
+.cafe-item {
+    display: flex;
+    align-items: center;
+    gap: clamp(2rem, 6vw, 5rem);
+}
+
+.cafe-item + .cafe-item {
+    margin-top: clamp(3.5rem, 8vw, 6rem);
+}
+
+.cafes .cafe-item:nth-child(even) {
+    flex-direction: row-reverse;
+}
+
+.cafe-item__imagem {
+    position: relative;
+    display: flex;
+    flex: 0 0 42%;
+    align-items: center;
+    justify-content: center;
+    height: 360px;
+}
+
+.cafe-item__imagem::before {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: min(330px, 86%);
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: rgb(230 184 143 / 32%);
+    content: "";
+    transform: translate(-50%, -50%);
+}
+
+.cafe-item__imagem img {
+    position: relative;
+    z-index: 1;
+    width: auto;
+    max-width: 100%;
+    height: auto;
+    max-height: 100%;
+    filter: drop-shadow(0 18px 22px rgb(60 37 20 / 18%));
+}
+
+.cafe-item__texto {
+    flex: 1;
+    min-width: 0;
+}
+
+.cafe-item__texto h2 {
+    margin-bottom: 6px;
+    color: var(--cafe-escuro);
+    font-size: clamp(1.7rem, 3vw, 2.2rem);
+    font-weight: 700;
+}
+
+.cafe-item__perfil {
+    margin-bottom: 14px;
+    color: var(--cafe-caramelo);
+    font-size: 15px;
+    font-weight: 500;
+}
+
+.cafe-item__texto p:not(.cafe-item__perfil) {
+    max-width: 46ch;
+    margin: 0;
+    color: var(--texto-suave);
+    font-size: 15px;
+    line-height: 1.85;
+}
+
+.cafe-ficha {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 8px 22px;
+    max-width: 340px;
+    margin: 22px 0 0;
+    padding-top: 18px;
+    border-top: 1px solid var(--borda);
+    font-size: 13px;
+}
+
+.cafe-ficha dt {
+    color: var(--texto-suave);
+    font-weight: 500;
+}
+
+.cafe-ficha dd {
+    margin: 0;
+    color: var(--texto);
+}
+
+.nivel {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    vertical-align: middle;
+}
+
+.nivel i {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: var(--borda);
+}
+
+.nivel i.on {
+    background: var(--cafe-caramelo);
+}
+
+@media (max-width: 767.98px) {
+    .cafe-item,
+    .cafes .cafe-item:nth-child(even) {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 1.5rem;
+    }
+
+    .cafe-item__imagem {
+        flex-basis: auto;
+        height: 280px;
+    }
+
+    .cafe-item__imagem::before {
+        width: min(250px, 80%);
+    }
+
+    .cafe-ficha {
+        max-width: none;
+    }
+}
+
+
+/* ===== Cadastro: textos de apoio (antes eram style inline) ===== */
+.form-contato__intro {
+    margin: -12px 0 1.75rem;
+    color: var(--texto-suave);
+    font-size: 15px;
+    line-height: 1.8;
+}
+
+.form-contato__link {
+    margin: 1rem 0 0;
+    font-size: 13px;
+    text-align: center;
+}
+
+.form-contato__link a {
+    color: var(--cafe-caramelo);
+    transition: color 0.2s;
+}
+
+.form-contato__link a:hover {
+    color: var(--cafe-marrom);
+}
+
+
+/* ===== Listagem de registros ===== */
+.lista {
+    width: 100%;
+}
+
+.lista__topo {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 1.25rem;
+    margin-bottom: 2rem;
+}
+
+.lista__topo h1 {
+    margin: 0;
+    color: var(--cafe-escuro);
+    font-size: clamp(2rem, 4vw, 3rem);
+    font-weight: 700;
+    line-height: 1.2;
+    text-wrap: balance;
+}
+
+.lista__contagem {
+    margin: 10px 0 0;
+    color: var(--texto-suave);
+    font-size: 14px;
+}
+
+.lista__acao {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 48px;
+    padding: 0.7rem 1.7rem;
+    border: 1px solid var(--cafe-escuro);
+    border-radius: 6px;
+    background: var(--cafe-escuro);
+    color: #fff;
+    font-size: 14px;
+    font-weight: 500;
+    transition:
+        background 0.25s,
+        border-color 0.25s;
+}
+
+.lista__acao:hover {
+    border-color: var(--cafe-caramelo);
+    background: var(--cafe-caramelo);
+    color: #fff;
+}
+
+.aviso-sucesso {
+    margin-bottom: 1.5rem;
+    padding: 14px 18px;
+    border-left: 3px solid var(--cafe-caramelo);
+    border-radius: 6px;
+    background: rgb(201 133 81 / 12%);
+    color: var(--cafe-marrom);
+    font-size: 14px;
+    font-weight: 500;
+}
+
+.tabela-wrap {
+    overflow-x: auto;
+    border: 1px solid var(--borda);
+    border-top: 3px solid var(--cafe-caramelo);
+    border-radius: 8px;
+    background: #fff;
+}
+
+.tabela-cafe {
+    width: 100%;
+    margin: 0;
+    border-collapse: collapse;
+    font-size: 14px;
+}
+
+.tabela-cafe th {
+    padding: 14px 18px;
+    border-bottom: 1px solid var(--borda);
+    background: var(--fundo-claro);
+    color: var(--texto-suave);
+    font-size: 12px;
+    font-weight: 600;
+    text-align: left;
+    white-space: nowrap;
+}
+
+.tabela-cafe td {
+    padding: 16px 18px;
+    border-bottom: 1px solid var(--borda);
+    color: var(--texto);
+    vertical-align: top;
+}
+
+.tabela-cafe tbody tr:last-child td {
+    border-bottom: 0;
+}
+
+@media (hover: hover) {
+    .tabela-cafe tbody tr:hover {
+        background: rgb(230 184 143 / 12%);
+    }
+}
+
+.tabela-cafe .col-id {
+    width: 64px;
+    color: var(--texto-suave);
+}
+
+.tabela-cafe .col-nome {
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.tabela-cafe .col-msg {
+    min-width: 220px;
+    color: var(--texto-suave);
+    line-height: 1.7;
+}
+
+.tabela-cafe .sem-msg {
+    opacity: 0.6;
+}
+
+.lista-vazia {
+    padding: 3rem 1.5rem;
+    border: 1px dashed #ded5cc;
+    border-radius: 8px;
+    background: #fff;
+    color: var(--texto-suave);
+    text-align: center;
+}
+
+.lista-vazia p {
+    margin: 0 0 1.25rem;
+}
+
+@media (max-width: 575.98px) {
+    .lista__acao {
+        width: 100%;
+    }
+
+    .tabela-cafe thead {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip: rect(0 0 0 0);
+    }
+
+    .tabela-cafe,
+    .tabela-cafe tbody,
+    .tabela-cafe tr,
+    .tabela-cafe td {
+        display: block;
+    }
+
+    .tabela-cafe tr {
+        padding: 14px 18px;
+        border-bottom: 1px solid var(--borda);
+    }
+
+    .tabela-cafe tbody tr:last-child {
+        border-bottom: 0;
+    }
+
+    .tabela-cafe td {
+        width: auto;
+        min-width: 0;
+        padding: 5px 0;
+        border: 0;
+        white-space: normal;
+    }
+
+    .tabela-cafe td::before {
+        display: block;
+        color: var(--texto-suave);
+        content: attr(data-label);
+        font-size: 11px;
+        font-weight: 500;
+    }
+
+    .tabela-cafe .col-nome {
+        font-size: 16px;
+    }
+}

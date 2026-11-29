@@ -1,15 +1,61 @@
 {% extends "base.html" %}
+{% block title %}Opiniões - Café{% endblock %}
 {% block content %}
-<h1>Registros</h1>
-{% if ok %}<p>Cadastro realizado com sucesso!</p>{% endif %}
-{% if registros %}
-<table border="1">
-  <tr><th>ID</th><th>Nome</th><th>E-mail</th><th>Mensagem</th></tr>
-  {% for r in registros %}
-  <tr><td>{{ r.id }}</td><td>{{ r.nome }}</td><td>{{ r.email }}</td><td>{{ r.mensagem }}</td></tr>
-  {% endfor %}
-</table>
-{% else %}
-<p>Nenhum registro encontrado.</p>
-{% endif %}
+<main class="pagina">
+  <div class="container lista">
+
+    <div class="lista__topo">
+      <div>
+        <span class="destaque">OPINIÕES</span>
+        <h1>O que o pessoal anda tomando</h1>
+        {% if registros %}
+        <p class="lista__contagem">
+          {{ registros|length }} {{ 'opinião' if registros|length == 1 else 'opiniões' }}
+        </p>
+        {% endif %}
+      </div>
+      <a href="{{ url_for('cadastro') }}" class="lista__acao">Dar minha opinião</a>
+    </div>
+
+    {% if ok %}
+    <div class="aviso-sucesso" role="status">Obrigado! Sua opinião foi enviada com sucesso.</div>
+    {% endif %}
+
+    {% if registros %}
+    <div class="tabela-wrap">
+      <table class="tabela-cafe">
+        <thead>
+          <tr>
+            <th scope="col">Nome</th>
+            <th scope="col">Café favorito</th>
+            <th scope="col">Açúcar</th>
+            <th scope="col">Opinião</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for r in registros %}
+          <tr>
+            <td class="col-nome" data-label="Nome">
+              {{ r.nome }}
+              <span class="data">{{ r.criado_em.strftime('%d/%m/%Y') }}</span>
+            </td>
+            <td data-label="Café favorito"><span class="tag-cafe">{{ r.cafe_favorito }}</span></td>
+            <td data-label="Açúcar">{{ r.acucar }}</td>
+            <td class="col-msg" data-label="Opinião">
+              {% if r.opiniao %}{{ r.opiniao }}{% else %}<span class="sem-msg">Sem comentário</span>{% endif %}
+            </td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+    {% else %}
+    <div class="lista-vazia">
+      <p>Ainda não há opiniões por aqui.</p>
+      <a href="{{ url_for('cadastro') }}" class="lista__acao">Ser o primeiro a opinar</a>
+    </div>
+    {% endif %}
+
+  </div>
+</main>
 {% endblock %}
