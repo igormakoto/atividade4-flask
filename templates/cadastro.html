@@ -10,7 +10,7 @@
           <span class="destaque">SUA OPINIÃO</span>
           <h1>Qual é o seu café?</h1>
           <p class="form-contato__intro">
-            Conte qual é o seu favorito e como você gosta de tomar. 
+            Conte qual é o seu favorito e como você gosta de tomar.
           </p>
 
           {% if erro %}
@@ -36,6 +36,12 @@
                 {% endfor %}
               </div>
             </fieldset>
+
+            <div class="mb-3" id="cafe-outro-box" hidden>
+              <label for="cafe_outro" class="form-label">Qual outro café você prefere?</label>
+              <input type="text" class="form-control" id="cafe_outro" name="cafe_outro"
+                     placeholder="Ex.: Mocha, Coado, Cold brew..." maxlength="40">
+            </div>
 
             <fieldset class="mb-3">
               <legend class="form-label">Açúcar</legend>
@@ -84,6 +90,21 @@
         contagem.textContent = campo.value.length;
       });
     }
+
+    var caixa = document.getElementById("cafe-outro-box");
+    var campoOutro = document.getElementById("cafe_outro");
+    var radios = document.querySelectorAll('input[name="cafe"]');
+
+    function atualizar() {
+      var marcado = document.querySelector('input[name="cafe"]:checked');
+      var ehOutro = marcado && marcado.value === "Outro";
+      caixa.hidden = !ehOutro;
+      campoOutro.required = !!ehOutro;
+      if (!ehOutro) campoOutro.value = "";
+    }
+
+    radios.forEach(function (r) { r.addEventListener("change", atualizar); });
+    atualizar();
   })();
 </script>
 {% endblock %}
