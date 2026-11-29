@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Registros</h1>
+{% if ok %}<p>Cadastro realizado com sucesso!</p>{% endif %}
+{% if registros %}
+<table border="1">
+  <tr><th>ID</th><th>Nome</th><th>E-mail</th><th>Mensagem</th></tr>
+  {% for r in registros %}
+  <tr><td>{{ r.id }}</td><td>{{ r.nome }}</td><td>{{ r.email }}</td><td>{{ r.mensagem }}</td></tr>
+  {% endfor %}
+</table>
+{% else %}
+<p>Nenhum registro encontrado.</p>
+{% endif %}
+{% endblock %}

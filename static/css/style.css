@@ -1,7 +1,3 @@
-/* =========================================
-   COFFEE SHOP — ESTILO GERAL
-========================================= */
-
 :root {
     --cafe-escuro: #201610;
     --cafe-marrom: #493020;
@@ -11,8 +7,6 @@
     --texto: #302820;
     --texto-suave: #81776e;
     --borda: #e8e0d8;
-
-    /* Altura da barra de navegação fixa (usada para dar respiro ao conteúdo) */
     --nav-h: 66px;
 }
 
@@ -26,8 +20,6 @@ html {
     -webkit-text-size-adjust: 100%;
 }
 
-/* Corpo em coluna: o rodapé sempre fica no fim da tela,
-   mesmo em páginas curtas. */
 body {
     display: flex;
     flex-direction: column;
@@ -57,15 +49,12 @@ h3,
     font-family: "Playfair Display", serif;
 }
 
-/* Foco visível para quem navega pelo teclado */
+
 :focus-visible {
     outline: 3px solid var(--cafe-caramelo);
     outline-offset: 3px;
 }
 
-/* =========================================
-   BARRA DE NAVEGAÇÃO
-========================================= */
 
 .navbar-cafe {
     z-index: 1030;
@@ -73,8 +62,6 @@ h3,
     background: none;
 }
 
-/* O desfoque fica num pseudo-elemento: se ficasse na própria navbar,
-   o menu lateral (position: fixed) ficaria preso à altura da barra. */
 .navbar-cafe::before {
     position: absolute;
     z-index: -1;
@@ -107,7 +94,7 @@ h3,
     color: var(--cafe-caramelo);
 }
 
-/* ---------- Botão do menu (três linhas) ---------- */
+
 
 .toggler-cafe {
     display: inline-flex;
@@ -180,7 +167,6 @@ h3,
     }
 }
 
-/* ---------- Computador e tablet (menu na própria barra) ---------- */
 
 @media (min-width: 768px) {
     .navbar-cafe .nav-link {
@@ -208,7 +194,6 @@ h3,
     }
 }
 
-/* ---------- Celular (menu lateral) ---------- */
 
 @media (max-width: 767.98px) {
     .offcanvas-cafe {
@@ -269,9 +254,6 @@ h3,
     }
 }
 
-/* =========================================
-   PÁGINA INICIAL
-========================================= */
 
 .inicio {
     position: relative;
@@ -370,11 +352,6 @@ h3,
     filter: drop-shadow(0 25px 30px rgb(60 37 20 / 22%));
 }
 
-/* ---------- Grãos de café caindo ----------
-   Ficam no fundo da seção (z-index negativo dentro de um
-   contexto isolado), mais claros, pequenos e levemente
-   desfocados, para dar profundidade sem competir com o
-   texto, os botões ou a imagem principal. */
 
 .inicio__graos {
     position: absolute;
@@ -427,15 +404,12 @@ h3,
     100% { opacity: 0; transform: translateY(var(--queda)) rotate(var(--r1)) scale(var(--s)); }
 }
 
-/* ---------- Home: tablet pequeno ---------- */
-
 @media (max-width: 991.98px) {
     .inicio__grid {
         gap: 2rem;
     }
 }
 
-/* ---------- Home: celular ---------- */
 
 @media (max-width: 767.98px) {
     .inicio {
@@ -456,8 +430,6 @@ h3,
         width: min(320px, 80%);
     }
 
-    /* No celular o texto ocupa a largura toda: menos grãos,
-       mais discretos e espalhados pela tela. */
     .inicio__graos {
         opacity: 0.32;
         --queda: 150vh;
@@ -480,9 +452,6 @@ h3,
     }
 }
 
-/* =========================================
-   PÁGINAS SOBRE E CONTATO
-========================================= */
 
 .pagina {
     display: flex;
@@ -576,7 +545,6 @@ h3,
     line-height: 1.8;
 }
 
-/* ---------- Sobre: celular ---------- */
 
 @media (max-width: 767.98px) {
     .pagina {
@@ -605,9 +573,6 @@ h3,
     }
 }
 
-/* =========================================
-   FORMULÁRIO DE CONTATO
-========================================= */
 
 .form-contato {
     width: 100%;
@@ -634,7 +599,6 @@ h3,
     background: white;
     color: var(--texto);
     font-family: "Poppins", sans-serif;
-    /* 16px evita o zoom automático do iPhone ao focar no campo */
     font-size: 16px;
 }
 
@@ -692,9 +656,6 @@ h3,
     filter: drop-shadow(0 20px 30px rgb(60 37 20 / 15%));
 }
 
-/* =========================================
-   MENSAGENS DO FLASK
-========================================= */
 
 .mensagens-flash {
     position: fixed;
@@ -705,9 +666,6 @@ h3,
     max-width: 600px;
 }
 
-/* =========================================
-   RODAPÉ
-========================================= */
 
 .rodape {
     flex-shrink: 0;
@@ -718,9 +676,6 @@ h3,
     font-size: 12px;
 }
 
-/* =========================================
-   TELAS MUITO PEQUENAS
-========================================= */
 
 @media (max-width: 359.98px) {
     .navbar-brand {
@@ -736,10 +691,7 @@ h3,
     }
 }
 
-/* =========================================
-   MOVIMENTO REDUZIDO
-   Quem prefere menos animação não vê os grãos caindo.
-========================================= */
+
 
 @media (prefers-reduced-motion: reduce) {
     html {
