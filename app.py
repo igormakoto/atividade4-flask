@@ -5,6 +5,7 @@ from flask import Flask, render_template, request, redirect, url_for
 
 load_dotenv()
 app = Flask(__name__)
+app.secret_key = os.getenv("SECRET_KEY", "troque-esta-chave")
 
 
 def get_connection():
@@ -16,6 +17,21 @@ def get_connection():
         database=os.getenv("DB_NAME"),
         cursorclass=pymysql.cursors.DictCursor,
     )
+
+
+@app.route("/")
+def index():
+    return render_template("index.html")
+
+
+@app.route("/sobre")
+def sobre():
+    return render_template("sobre.html")
+
+
+@app.route("/contato")
+def contato():
+    return render_template("contato.html")
 
 
 @app.route("/cadastro", methods=["GET", "POST"])
