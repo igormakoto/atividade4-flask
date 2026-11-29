@@ -55,11 +55,17 @@ def cadastro():
     if request.method == "POST":
         nome = request.form.get("nome", "").strip()
         cafe = request.form.get("cafe", "")
+        cafe_outro = request.form.get("cafe_outro", "").strip()[:40]
         acucar = request.form.get("acucar", "")
         opiniao = request.form.get("opiniao", "").strip()[:255]
 
         if not nome or cafe not in CAFES or acucar not in ACUCARES:
             return pagina_cadastro("Preencha todos os campos obrigatórios.")
+
+        if cafe == "Outro":
+            if not cafe_outro:
+                return pagina_cadastro("Escreva qual é o seu café.")
+            cafe = cafe_outro
 
         conn = get_connection()
         try:
